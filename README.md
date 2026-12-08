@@ -98,3 +98,17 @@ The dataset is not included in this repository.
 Master's Student – Machine Learning Avancé et Intelligence Multimédia (MLAIM)
 
 Interests: Machine Learning, Deep Learning, Data Science and Recommender Systems.
+
+## Résultats — EXP12 Ensemble
+
+- **Métrique :** Validation AUC (`valid AUC`)
+- **Dataset split :** Train `6,155,540` | Valid `340,220` | Test `343,025`
+- **Pré-entraînement (Task 1) :** 10 époques sur `6,155,540` séquences (`loss` finale : `4.4978`), embeddings finaux de forme `(91718, 256)` sur `cuda`.
+- **Soumission générée :** `/kaggle/working/exp12/prediction.zip` (`EXP12_seul`, `valid AUC` : `0.80589`)
+
+| Modèle / Seed | Meilleur Valid AUC |
+| :--- | :---: |
+| Task 2 — Seed `42` | `0.80345` |
+| Task 2 — Seed `43` | `0.80385` |
+| Task 2 — Seed `44` | `0.80372` |
+| **EXP12 Ensemble** | **`0.80589`** |
