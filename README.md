@@ -1,2 +1,100 @@
-# MMCTR_Challenge_Competition
-Sequential Contrastive Learning and DIN-based CTR Prediction on MicroLens Dataset.
+# MMCTR Challenge Competition
+
+## Sequential Recommendation and Click-Through Rate Prediction
+
+**Author:** Hajar El Fellak
+
+This project presents a two-stage deep learning approach for the MicroLens MMCTR recommendation challenge.
+
+The proposed solution combines sequential contrastive pre-training, target-aware attention and ensemble learning to improve CTR prediction.
+
+## 1. Project Architecture
+
+The proposed architecture consists of two main tasks.
+
+### Task 1 – Sequential Contrastive Pre-training
+
+Learning enhanced item representations from user interaction sequences.
+
+- Original item embeddings (128D).
+- Learnable item ID embeddings.
+- Recency-weighted user encoder.
+- Contrastive learning with InfoNCE loss.
+- In-batch negative sampling.
+
+### Task 2 – DIN-based CTR Prediction
+
+Predicting the probability of interaction between a user and a target item.
+
+- Fusion of original and learned embeddings.
+- Combined embedding dimension: 256D.
+- Target-aware attention mechanism.
+- User interest representation.
+- Likes and views auxiliary features.
+- Multi-layer perceptron (MLP).
+- Binary Cross-Entropy loss.
+
+### Ensemble Learning
+
+Three models trained with different random seeds:
+
+- Seed 42
+- Seed 43
+- Seed 44
+
+Final predictions are generated using rank-based averaging.
+
+## 2. Experimental Results
+
+| Model | Validation AUC |
+|---|---:|
+| Seed 42 | 0.80390 |
+| Seed 43 | 0.80430 |
+| Seed 44 | 0.80444 |
+| **Ensemble** | **0.80628** |
+
+**Final Validation AUC: 0.80628**
+
+## 3. Dataset
+
+The project uses the MicroLens MMCTR competition dataset.
+
+Main files:
+- train.parquet
+- valid.parquet
+- test_unlabeled.parquet
+- item_info.parquet
+
+The dataset is not included in this repository.
+
+## 4. Technologies
+
+- Python
+- PyTorch
+- NumPy
+- Pandas
+- Scikit-learn
+- PyArrow
+- Deep Learning
+- Contrastive Learning
+- Attention Mechanisms
+
+## 5. Training Configuration
+
+| Parameter | Value |
+|---|---:|
+| Sequence length | 64 |
+| Batch size | 4096 |
+| Pre-training epochs | 10 |
+| CTR training epochs | 14 |
+| Original embedding dimension | 128 |
+| Final embedding dimension | 256 |
+| Number of seeds | 3 |
+
+## 6. Author
+
+**Hajar El Fellak**
+
+Master's Student – Machine Learning Avancé et Intelligence Multimédia (MLAIM)
+
+Interests: Machine Learning, Deep Learning, Data Science and Recommender Systems.
